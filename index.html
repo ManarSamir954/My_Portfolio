@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manar Samir Diab - Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 50%, #1a0033 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, #330066 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, #220044 0%, transparent 50%),
+                        #0a0a0a;
+        }
+
+        .floating-orbs {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(138, 43, 226, 0.3), rgba(255, 20, 147, 0.2));
+            filter: blur(1px);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .orb:nth-child(1) { width: 300px; height: 300px; top: 10%; left: -10%; animation-delay: 0s; }
+        .orb:nth-child(2) { width: 200px; height: 200px; top: 50%; right: -5%; animation-delay: -2s; }
+        .orb:nth-child(3) { width: 150px; height: 150px; bottom: 20%; left: 20%; animation-delay: -4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) translateX(20px) rotate(120deg); }
+            66% { transform: translateY(20px) translateX(-20px) rotate(240deg); }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-item {
+            background: rgba(138, 43, 226, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            color: #e0e0e0;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-item:hover {
+            background: rgba(138, 43, 226, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(138, 43, 226, 0.5);
+            box-shadow: 0 0 50px rgba(138, 43, 226, 0.4);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 30px rgba(138, 43, 226, 0.4); }
+            to { box-shadow: 0 0 60px rgba(255, 20, 147, 0.6); }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #8a2be2, #ff1493, #9370db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: slideInLeft 1s ease-out;
+            white-space: nowrap;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #b19cd9;
+            margin-bottom: 30px;
+            font-weight: 300;
+            animation: slideInLeft 1s ease-out 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #c0c0c0;
+            margin-bottom: 40px;
+            animation: slideInLeft 1s ease-out 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            animation: slideInLeft 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #8a2be2, #ff1493);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #8a2be2;
+            border: 2px solid #8a2be2;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #8a2be2, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #b19cd9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Skills Grid */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: rgba(138, 43, 226, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 20, 147, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 20, 147, 0.5);
+            box-shadow: 0 20px 40px rgba(138, 43, 226, 0.3);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .skill-title {
+            font-size: 1.4rem;
+            color: #ff1493;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .skill-item {
+            background: rgba(138, 43, 226, 0.2);
+            color: #e0e0e0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: linear-gradient(145deg, rgba(26, 0, 51, 0.8), rgba(34, 0, 68, 0.6));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 25px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(138, 43, 226, 0.1), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(138, 43, 226, 0.4);
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            color: #ff1493;
+            margin-bottom: 15px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-description {
+            color: #c0c0c0;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #8a2be2, #ff1493);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 40px;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 40px;
+        }
+
+        .timeline-content {
+            background: rgba(138, 43, 226, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #8a2be2, #ff1493);
+            border-radius: 50%;
+            border: 3px solid #0a0a0a;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -10px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: #ff1493;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .timeline-subtitle {
+            color: #b19cd9;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .timeline-description {
+            color: #c0c0c0;
+        }
+
+        /* Cards Section */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(138, 43, 226, 0.15), rgba(255, 20, 147, 0.1));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8a2be2, #ff1493, #9370db);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(138, 43, 226, 0.3);
+            border-color: rgba(255, 20, 147, 0.5);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            color: #ff1493;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-content {
+            color: #c0c0c0;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            background: rgba(138, 43, 226, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .contact-item:hover {
+            background: rgba(138, 43, 226, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #ff1493;
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 0;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+                white-space: normal;
+            }
+
+            .profile-image {
+                width: 200px;
+                height: 200px;
+                margin-bottom: 30px;
+            }
+
+            .nav {
+                position: relative;
+                top: auto;
+                right: auto;
+                justify-content: center;
+                margin-bottom: 30px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 50px !important;
+                padding-right: 0 !important;
+                text-align: left !important;
+            }
+
+            .timeline-item::before {
+                left: 10px !important;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(138, 43, 226, 0.2);
+            z-index: 1000;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #8a2be2, #ff1493);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="floating-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="scroll-progress"></div>
+    </div>
+
+
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">Manar Samir Diab</h1>
+                <p class="hero-subtitle">Data Science Student & IoT Enthusiast</p>
+                <p class="hero-description">
+                    Passionate about transforming data into actionable insights and building innovative IoT solutions. 
+                    Currently pursuing excellence in Computer Science while developing real-world applications 
+                    that make a difference.
+                </p>
+                <div class="cta-buttons">
+                    <span class="btn btn-primary" style="cursor: pointer; user-select: none;">Data Science Enthusiast</span>
+                    <span class="btn btn-secondary" style="cursor: pointer; user-select: none;">IoT Developer</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="mano.png" alt="Manar Samir" class="profile-image">
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section animate-on-scroll" id="about">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">
+                    A dedicated student with a passion for data science, IoT innovation, and creating meaningful technological solutions
+                </p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Faculty of Computers and Data Science</h3>
+                        <p class="timeline-subtitle">Alexandria University • Expected Graduation: 2027</p>
+                        <p class="timeline-description">
+                            Currently maintaining an excellent GPA while building strong foundations in computer science, 
+                            data analysis, and modern programming practices. Actively engaged in practical projects 
+                            and hands-on learning experiences.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">IoT Training Program</h3>
+                        <p class="timeline-subtitle">Faculty of Computers and Data Science • Summer 2025</p>
+                        <p class="timeline-description">
+                            Completed intensive training in IoT systems, mastering ESP32 programming, MQTT protocols, 
+                            Node-RED dashboard creation, and cloud integration. Built complete end-to-end IoT solutions 
+                            from hardware setup to data visualization.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">AI Hackathon</h3>
+                        <p class="timeline-subtitle">Google Developers Group, Alexandria • 2025</p>
+                        <p class="timeline-description">
+                            Participated in a competitive AI hackathon, collaborating with fellow developers to create 
+                            innovative solutions using artificial intelligence and machine learning technologies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section animate-on-scroll" id="skills">
+            <div class="section-header">
+                <h2 class="section-title">Technical Expertise</h2>
+                <p class="section-subtitle">
+                    A comprehensive skill set spanning data science, IoT development, and modern programming practices
+                </p>
+            </div>
+
+            <div class="skills-container">
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3 class="skill-title">Programming & Development</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">Jupyter Notebooks</span>
+                        <span class="skill-item">Problem Solving</span>
+                        <span class="skill-item">Algorithm Design</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3 class="skill-title">Data Science & Analytics</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Pandas</span>
+                        <span class="skill-item">Data Cleaning</span>
+                        <span class="skill-item">Data Visualization</span>
+                        <span class="skill-item">Statistical Analysis</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3 class="skill-title">IoT & Cloud Systems</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">ESP32</span>
+                        <span class="skill-item">MQTT</span>
+                        <span class="skill-item">Node-RED</span>
+                        <span class="skill-item">HiveMQ</span>
+                        <span class="skill-item">Cloud Integration</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🤝</div>
+                    <h3 class="skill-title">Professional Skills</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Team Collaboration</span>
+                        <span class="skill-item">Communication</span>
+                        <span class="skill-item">Project Management</span>
+                        <span class="skill-item">Adaptability</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section animate-on-scroll" id="projects">
+            <div class="section-header">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">
+                    Real-world applications showcasing my expertise in data science and IoT development
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3 class="project-title">Crime Rate Analysis</h3>
+                    <p class="project-description">
+                        Comprehensive analysis of crime datasets involving advanced data cleaning techniques, 
+                        statistical analysis, and interactive visualizations. Applied data preprocessing methods 
+                        to uncover patterns and trends in criminal activity across different regions and time periods, 
+                        providing valuable insights for public safety planning.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">FoodMart Customer Intelligence</h3>
+                    <p class="project-description">
+                        Applied sophisticated data mining techniques to analyze customer behavior patterns and preferences. 
+                        Implemented clustering algorithms and statistical methods to segment customers effectively, 
+                        providing actionable business insights that drive improved marketing strategies and customer engagement.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">IoT Sensor Monitoring System</h3>
+                    <p class="project-description">
+                        Built a complete IoT ecosystem for real-time sensor data collection and visualization. 
+                        Integrated ESP32 microcontrollers with cloud platforms using MQTT protocols, created dynamic 
+                        dashboards with Node-RED, and implemented comprehensive remote monitoring capabilities 
+                        for industrial applications.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">GitHub Portfolio</h3>
+                    <p class="project-description">
+                        Explore my complete collection of projects including data analysis experiments, machine learning 
+                        implementations, and IoT solutions. Each project features detailed documentation, clean code 
+                        architecture, and step-by-step implementation guides for fellow developers and learners.
+                        <br><br>
+                        <span style="color: #ff1493; font-weight: 600;">
+                           🚀 github.com/ManarSamir954
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section animate-on-scroll" id="contact">
+            <div class="section-header">
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-subtitle">
+                    Ready to collaborate on exciting data science and IoT projects? Let's build something amazing together!
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>manarsamir954@gmail.com</div>
+                </div>
+                
+                <div class="contact-item" onclick="window.open('https://linkedin.com/in/manar-samir-82b145315', '_blank')" style="cursor: pointer;">
+                    <div class="contact-icon">💼</div>
+                    <div>linkedin.com/in/manar-samir-82b145315</div>
+                </div>
+                
+                <div class="contact-item" onclick="window.open('https://github.com/ManarSamir954', '_blank')" style="cursor: pointer;">
+                    <div class="contact-icon">💻</div>
+                    <div>github.com/ManarSamir954</div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>Alexandria, Egypt</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.querySelector('.scroll-progress');
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Particle effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.98) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.background = '#ff1493';
+                particle.style.borderRadius = '50%';
+                particle.style.left = e.clientX + 'px';
+                particle.style.top = e.clientY + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '9999';
+                particle.style.animation = 'fadeOut 1s ease-out forwards';
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 1000);
+            }
+        });
+
+        // Fade out animation for particles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: scale(1); }
+                to { opacity: 0; transform: scale(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
